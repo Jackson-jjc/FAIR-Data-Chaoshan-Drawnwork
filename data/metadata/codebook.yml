@@ -1,0 +1,153 @@
+# ====================================================================
+# Domain Glossary / Codebook   (codebook.yml)
+# Chaoshan Drawnwork (潮汕抽纱) Visual Heritage Dataset
+# ====================================================================
+
+entity_types:
+  Person:
+    description: "Historical figures involved in drawnwork production, trade, administration"
+    aliases_zh: ["人物", "匠人", "商人"]
+  Organization:
+    description: "Companies, cooperatives, trade associations, government bodies"
+    aliases_zh: ["组织", "公司", "合作社", "商会", "工厂"]
+  Place:
+    description: "Geographical locations relevant to production, trade, or markets"
+    aliases_zh: ["地点", "地名"]
+  Technique:
+    description: "Drawnwork / embroidery techniques and methods"
+    aliases_zh: ["技法", "工艺", "针法"]
+  Motif:
+    description: "Decorative patterns, motifs, design elements"
+    aliases_zh: ["纹样", "图案", "花纹"]
+  WorkType:
+    description: "Types of drawnwork products (tablecloths, handkerchiefs, etc.)"
+    aliases_zh: ["品类", "产品", "种类"]
+  Material:
+    description: "Raw materials (thread, fabric types)"
+    aliases_zh: ["材料", "原料"]
+  Market:
+    description: "Export/import markets and trade destinations"
+    aliases_zh: ["市场", "出口地"]
+  Event:
+    description: "Historical events affecting the craft (wars, exhibitions, policies)"
+    aliases_zh: ["事件", "历史事件"]
+  Policy:
+    description: "Government policies, regulations, trade laws"
+    aliases_zh: ["政策", "法规", "条例"]
+  TimePeriod:
+    description: "Named historical periods"
+    aliases_zh: ["时期", "年代"]
+
+# ── Domain keywords & synonyms (for entity extraction) ──────────
+domain_lexicon:
+  techniques:
+    - canonical: "抽纱"
+      aliases: ["抽丝", "抽通", "drawn-work", "drawnwork", "drawn work"]
+    - canonical: "刺绣"
+      aliases: ["绣花", "潮绣", "embroidery"]
+    - canonical: "通花"
+      aliases: ["通雕", "openwork"]
+    - canonical: "钩针"
+      aliases: ["钩花", "crochet"]
+    - canonical: "棒槌花边"
+      aliases: ["bobbin lace", "花边"]
+    - canonical: "玻璃纱"
+      aliases: ["glass yarn", "透明纱"]
+    - canonical: "威尼斯花边"
+      aliases: ["Venetian lace", "Venice lace"]
+    - canonical: "绒绣"
+      aliases: ["velvet embroidery"]
+    - canonical: "珠绣"
+      aliases: ["bead embroidery", "串珠绣"]
+    - canonical: "十字绣"
+      aliases: ["cross-stitch"]
+    - canonical: "挑花"
+      aliases: ["counted thread"]
+
+  motifs:
+    - canonical: "龙凤"
+      aliases: ["龙凤呈祥", "dragon and phoenix"]
+    - canonical: "花鸟"
+      aliases: ["花鸟虫鱼", "flowers and birds"]
+    - canonical: "人物故事"
+      aliases: ["人物图案", "figural"]
+    - canonical: "几何纹"
+      aliases: ["geometric pattern"]
+    - canonical: "双喜"
+      aliases: ["double happiness", "囍"]
+    - canonical: "缠枝"
+      aliases: ["scrolling vine", "缠枝花"]
+    - canonical: "八仙"
+      aliases: ["Eight Immortals"]
+
+  work_types:
+    - canonical: "台布"
+      aliases: ["桌布", "tablecloth"]
+    - canonical: "手帕"
+      aliases: ["手巾", "handkerchief"]
+    - canonical: "枕套"
+      aliases: ["pillowcase"]
+    - canonical: "窗帘"
+      aliases: ["curtain"]
+    - canonical: "衣裙"
+      aliases: ["服装", "dress"]
+    - canonical: "被面"
+      aliases: ["bed cover", "被套"]
+
+  organizations:
+    - canonical: "汕头抽纱公司"
+      aliases: ["汕头市抽纱公司", "Shantou Drawnwork Company"]
+    - canonical: "潮州抽纱公司"
+      aliases: ["潮州市抽纱厂", "Chaozhou Drawnwork Company"]
+    - canonical: "广东省工艺品进出口公司"
+      aliases: ["广东工艺", "Guangdong Arts & Crafts Import/Export"]
+
+  markets:
+    - canonical: "欧美市场"
+      aliases: ["欧洲", "美国", "西方", "European market", "American market"]
+    - canonical: "东南亚"
+      aliases: ["南洋", "Southeast Asia"]
+    - canonical: "日本"
+      aliases: ["日本市场", "Japan"]
+    - canonical: "港澳"
+      aliases: ["香港", "澳门", "Hong Kong", "Macau"]
+
+  places:
+    - canonical: "汕头"
+      aliases: ["汕头市", "汕头埠", "Shantou", "Swatow"]
+    - canonical: "潮州"
+      aliases: ["潮州市", "潮州府", "Chaozhou", "Teochew"]
+    - canonical: "澄海"
+      aliases: ["澄海县", "Chenghai"]
+    - canonical: "揭阳"
+      aliases: ["揭阳县", "Jieyang"]
+    - canonical: "潮阳"
+      aliases: ["潮阳县", "Chaoyang"]
+    - canonical: "普宁"
+      aliases: ["普宁县", "Puning"]
+
+predicates:
+  - name: "uses_technique"
+    subject_types: ["Person", "Organization", "Place"]
+    object_types: ["Technique"]
+    description: "Actor uses / practices a drawnwork technique"
+  - name: "features_motif"
+    subject_types: ["WorkType", "Technique"]
+    object_types: ["Motif"]
+    description: "Product or technique features a particular motif/pattern"
+  - name: "produces"
+    subject_types: ["Person", "Organization", "Place"]
+    object_types: ["WorkType"]
+    description: "Actor produces a type of drawnwork product"
+  - name: "exports_to"
+    subject_types: ["Organization", "Place"]
+    object_types: ["Market", "Place"]
+    description: "Products exported to a particular market"
+  - name: "occurs_in"
+    subject_types: ["Event", "Policy"]
+    object_types: ["Place", "TimePeriod"]
+    description: "Event or policy takes place in a location or time"
+  - name: "drives_change"
+    subject_types: ["Event", "Policy"]
+    object_types: ["Technique", "Motif", "Market"]
+    description: "Event or policy drives change in craft practice"

@@ -1,0 +1,13 @@
+{
+  "backend": "cn_clip",
+  "device": "cuda",
+  "n_target_entities": 23,
+  "n_visual_snippets": 19197,
+  "tvea_alignments": 230,
+  "tvea_entities_aligned": 23,
+  "keyword_alignments": 30,
+  "tvea_avg_score": 0.4614,
+  "tvea_recall_at_1": "requires_labeled_set",
+  "tvea_recall_at_5": "requires_labeled_set",
+  "tvea_recall_at_10": "requires_labeled_set"
+}

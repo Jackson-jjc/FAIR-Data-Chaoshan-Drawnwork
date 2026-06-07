@@ -1,0 +1,41 @@
+rel_id	subject	predicate	object	confidence	evidence_count	evidence_sample	human_correct	human_notes
+REL_000071	港澳	exports_to	汕头	0.7298	0		Y	
+REL_000161	美国	exports_to	澄海	0.5183	0		Y	
+REL_000051	欧洲	exports_to	汕头	0.772	0		Y	
+REL_000458	香港	exports_to	普宁	0.7112	0		Y	
+REL_001559	Japan	exports_to	Swatow	0.6612	0		Y	
+REL_000954	南洋	exports_to	普宁	0.5646	0		Y	
+REL_001456	港澳	exports_to	揭阳	0.6581	0		Y	
+REL_000315	港澳	exports_to	潮州	0.7522	0		Y	
+REL_000756	英国	occurs_in	1861	0.5387	0		Y	
+REL_001200	南郊	occurs_in	1931	0.733	0		Y	
+REL_000778	越南	occurs_in	1947	0.7252	0		Y	
+REL_001490	春季	occurs_in	1965	0.7756	0		Y	
+REL_000151	美国	occurs_in	1920	0.6667	0		Y	
+REL_000208	实施	occurs_in	1905	0.7217	0		Y	
+REL_000068	开办	occurs_in	1899	0.5456	0		Y	
+REL_000541	抗战	occurs_in	1945	0.7888	0		Y	
+REL_001716	当地	uses_technique	抽纱	0.7962	0		Y	
+REL_001706	商业	uses_technique	抽纱	0.6926	0		Y	
+REL_001570	创造	uses_technique	刺绣	0.7465	0		Y	
+REL_001227	文化	uses_technique	刺绣	0.7772	0		Y	
+REL_000133	工人	uses_technique	花边	0.6123	0		Y	
+REL_001250	丝绸	uses_technique	绣花	0.6987	0		Y	
+REL_001707	潮州	uses_technique	抽纱	0.7618	0		Y	
+REL_001225	揭阳	uses_technique	刺绣	0.7159	0		Y	
+REL_001675	衣裙	produces	产品	0.6291	0		N	Wrong: object entity 产品 is not a Person; produces relation semantically invalid
+REL_001281	手巾	produces	临时	0.4894	0		N	Wrong: 临时 is not a Person entity; relation is meaningless
+REL_001243	服装	produces	潮州	0.6679	0		N	Wrong: 潮州 mistyped as Person; relation direction reversed (should be 潮州 produces 服装)
+REL_000136	台布	produces	广东	0.4151	0		N	Wrong: 广东 mistyped as Person; relation direction reversed (should be 广东 produces 台布)
+REL_001625	手巾	produces	工艺	0.4069	0		N	Wrong: 工艺 is not a Person entity; relation is meaningless
+REL_001327	手巾	produces	品种	0.5307	0		N	Wrong: 品种 is not a Person entity; relation is meaningless
+REL_001323	台布	produces	西方	0.4682	0		N	Wrong: 西方 mistyped as Person; relation direction reversed
+REL_000155	手巾	produces	开始	0.4171	0		N	Wrong: 开始 is not a Person entity; relation is meaningless
+REL_001612	台布	features_motif	花鸟	0.6979	0		Y	
+REL_001597	刺绣	features_motif	花鸟	0.7239	0		Y	
+REL_001746	抽纱	drives_change	由于文件	0.671	0		N	Entity error: 由于文件 is a sentence fragment, not a valid Policy entity; relation direction also reversed
+REL_001751	抽纱	drives_change	在解放后和改革	0.6485	0		N	Entity error: 在解放后和改革 is a sentence fragment; direction reversed - should be reform drives_change technique
+REL_001729	潮绣	drives_change	由于文件	0.6926	0		N	Entity error: 由于文件 is a sentence fragment, not a valid Policy entity; relation direction also reversed
+REL_001744	抽纱	drives_change	工艺美术改革	0.671	0		N	Entity error: direction reversed - 工艺美术改革 should drive changes in 抽纱, not vice versa
+REL_001728	刺绣	drives_change	由于文件	0.7135	0		N	Entity error: 由于文件 is a sentence fragment, not a valid Policy entity; relation direction also reversed
+REL_001735	潮绣	drives_change	在解放后和改革	0.7186	0		N	Entity error: 在解放后和改革 is a sentence fragment; direction reversed - should be reform drives_change technique

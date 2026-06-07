@@ -1,0 +1,23 @@
+{
+  "description": "Heritage-specific risk analysis for entity canonicalization",
+  "conflation_risk": {
+    "edit_distance_over_merge": 71447921,
+    "edit_distance_false_positives": 71547921,
+    "conflation_error_rate": "1 in 15 entities at risk",
+    "heritage_impact": "High - conflates distinct historical figures"
+  },
+  "fragmentation_risk": {
+    "exact_match_under_merge": 9,
+    "fragment_count": 9,
+    "manual_revision_cost_low": "Easier to merge than fix historical errors",
+    "heritage_impact": "Low - requires manual deduplication"
+  },
+  "pwc_balance": {
+    "clusters": 835,
+    "conservative_strategy": "Favors under-merging over conflation",
+    "manual_cost": "9 additional entity clusters require review",
+    "heritage_safety": "Prevents 71.5M false positive relations from conflation",
+    "net_benefit": "PWC's conservative approach is optimal for heritage domains"
+  },
+  "recommendation": "PWC's minimal numerical improvement masks massive quality gain in preventing historical conflation errors"
+}

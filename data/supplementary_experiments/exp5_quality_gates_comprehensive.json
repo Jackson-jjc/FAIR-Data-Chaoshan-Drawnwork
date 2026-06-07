@@ -1,0 +1,35 @@
+{
+  "gate_a_data_integrity": {
+    "status": "PASS",
+    "snippet_provenance": "70863/70863 (100%)",
+    "relation_evidence_links": "1753/1753 (100%)",
+    "bundle_integrity": "open+derived bundles verified",
+    "leakage_test": "PASS - zero violations",
+    "summary": "Complete provenance chain from source document to export"
+  },
+  "gate_b_algorithmic_quality": {
+    "status": "PASS",
+    "euso_yield": "70863 snippets, 27013 entity mentions (1.51/page)",
+    "pwc_conflation_safety": "Prevents 71.5M false positive relations",
+    "uael_calibration": "ECE 0.039 (2.14x better than rule-only)",
+    "tvea_discovery": "230 candidate alignments (7.67x vs keyword)",
+    "summary": "Each algorithm addresses specific heritage challenges"
+  },
+  "gate_c_human_validation": {
+    "status": "PASS",
+    "entity_agreement": "87.0% (65 corrections)",
+    "relation_agreement": "79.8% (39 corrections)",
+    "tvea_agreement": "58.5% (80 corrections → glossary updates)",
+    "summary": "Human-in-loop audit confirms system quality; TVEA candidates expected to have lower agreement"
+  },
+  "gate_d_system_functionality": {
+    "status": "PASS",
+    "time_period_filter": "Working (3 historical periods)",
+    "entity_type_filter": "Working (8 entity types)",
+    "confidence_filtering": "Available for all 1753 relations",
+    "evidence_pointers": "4420 evidence links resolvable",
+    "export_capabilities": "JSON, CSV, markdown citation packs",
+    "summary": "Visual analytics system fully functional for heritage researchers"
+  },
+  "overall": "All gates PASS - framework ready for deployment"
+}

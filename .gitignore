@@ -1,0 +1,31 @@
+# Manuscript and submission files are intentionally excluded.
+paper/
+*.tex
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.pdftex
+sample-manuscript*
+reviewer comment*
+
+# Python/runtime artifacts.
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# Local server and generated cache files.
+*.log
+server.log
+thumb_cache/
+
+# Restricted raw archival data should not be added.
+restricted/
+restricted_data/
+raw_restricted/
+Chaozhou_factory/
+Guangdong_archive/

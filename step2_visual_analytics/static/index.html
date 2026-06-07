@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>潮汕抽纱视觉遗产分析系统 · Chaoshan Drawnwork Visual Heritage Analytics</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/lib/d3.v7.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ══════════════════ HEADER ══════════════════ -->
+<header class="app-header">
+  <div class="header-left">
+    <div class="logo-mark" aria-label="Chaoshan Drawnwork Logo">
+      <svg viewBox="0 0 36 36" fill="none">
+        <line x1="7" y1="29" x2="24" y2="12" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="5.5" y1="30.5" x2="7" y2="29" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+        <ellipse cx="25.5" cy="10.5" rx="1.2" ry="2.8" transform="rotate(-45 25.5 10.5)" stroke="rgba(255,255,255,0.6)" stroke-width="0.8" fill="none"/>
+        <path d="M27 9C31 5 32 11 29 15C26 19 29 21 26 25" stroke="#D4AF37" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <div class="header-title">
+      <h1>潮汕抽纱视觉遗产分析</h1>
+      <span class="header-subtitle">Chaoshan Drawnwork · Evidence-Linked Visual Heritage Analytics</span>
+    </div>
+  </div>
+  <nav class="nav-bar">
+    <button class="nav-btn active" data-view="evidence-browser">
+      <span class="nav-label">证据浏览器<small>Evidence Browser</small></span>
+    </button>
+    <button class="nav-btn" data-view="timeline">
+      <span class="nav-label">时间线<small>Timeline</small></span>
+    </button>
+    <button class="nav-btn" data-view="knowledge-graph">
+      <span class="nav-label">知识图谱<small>Knowledge Graph</small></span>
+    </button>
+    <button class="nav-btn" data-view="tvea-gallery">
+      <span class="nav-label">图像画廊<small>TVEA Gallery</small></span>
+    </button>
+    <button class="nav-btn" data-view="comparison">
+      <span class="nav-label">对比分析<small>Comparison</small></span>
+    </button>
+    <button class="nav-btn" data-view="audit-console">
+      <span class="nav-label">审计控制台<small>Audit Console</small></span>
+    </button>
+  </nav>
+  <div class="header-right">
+    <span id="dataset-badge" class="badge">加载中… Loading…</span>
+  </div>
+</header>
+
+<!-- ══════════════════ MAIN ══════════════════ -->
+<main class="app-main">
+
+  <!-- ── V1: Evidence Browser ── -->
+  <section id="view-evidence-browser" class="view active">
+    <div class="view-header">
+      <h2>多模态证据浏览器 <small>Multi-modal Evidence Browser</small></h2>
+      <p class="view-desc">浏览潮汕抽纱文化遗产中的文本与视觉证据，每条关系均可追溯到原始文献。<br>
+        <small>Browse text &amp; visual evidence. Every relation is traceable to source documents.</small></p>
+    </div>
+    <div class="eb-layout">
+      <aside class="eb-sidebar">
+        <div class="search-box">
+          <input type="text" id="eb-search" placeholder="搜索文献… Search…" autocomplete="off">
+          <button id="eb-search-btn" class="btn-sm">🔍</button>
+        </div>
+        <div class="filter-group">
+          <label>关系类型 <small>Predicate</small></label>
+          <select id="eb-filter-predicate"><option value="">全部 All</option></select>
+        </div>
+        <div class="filter-group">
+          <label>实体类型 <small>Entity Type</small></label>
+          <select id="eb-filter-entity-type"><option value="">全部 All</option></select>
+        </div>
+        <div class="filter-group">
+          <label>最低置信度 <small>Min Confidence</small></label>
+          <input type="range" id="eb-conf-slider" min="0" max="1" step="0.05" value="0">
+          <span id="eb-conf-value">0.00</span>
+        </div>
+        <div id="eb-results-info" class="results-info"></div>
+        <div id="eb-entity-list" class="entity-list"></div>
+      </aside>
+      <div class="eb-center">
+        <div id="eb-welcome" class="welcome-card">
+          <div class="welcome-icon">📜</div>
+          <h3>点击左侧实体或搜索查看证据链<br><small>Click an entity or search to view the evidence chain</small></h3>
+        </div>
+        <div id="eb-evidence-panel" class="evidence-panel" style="display:none">
+          <div id="eb-evidence-header" class="evidence-header"></div>
+          <div id="eb-evidence-list" class="evidence-list"></div>
+        </div>
+      </div>
+      <aside class="eb-detail">
+        <h3 class="panel-title">视觉证据 <small>Visual Evidence</small></h3>
+        <div id="eb-visual-preview" class="visual-preview">
+          <div class="placeholder-text">选择含视觉证据的关系以预览<br><small>Select a relation with visual evidence</small></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ── V2: Timeline ── -->
+  <section id="view-timeline" class="view">
+    <div class="view-header">
+      <h2>时间线与时期视图 <small>Timeline &amp; Period View</small></h2>
+      <p class="view-desc">按时期浏览潮汕抽纱的发展脉络。<br><small>Browse evolution across time periods.</small></p>
+    </div>
+    <div class="tl-layout">
+      <div id="tl-periods" class="tl-periods"></div>
+      <div id="tl-chart" class="tl-chart">
+        <svg id="tl-svg"></svg>
+      </div>
+      <div id="tl-detail" class="tl-detail">
+        <div class="placeholder-text">点击时期或柱形条查看详情<br><small>Click a period or bar for details</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── V3: Knowledge Graph ── -->
+  <section id="view-knowledge-graph" class="view">
+    <div class="view-header">
+      <h2>证据链接知识图谱 <small>Evidence-Linked Knowledge Graph</small></h2>
+      <p class="view-desc">交互式探索实体与关系网络。<br><small>Interactively explore the entity-relation network.</small></p>
+    </div>
+    <div class="kg-layout">
+      <aside class="kg-controls">
+        <div class="filter-group">
+          <label>关系类型 <small>Predicate</small></label>
+          <div id="kg-pred-checkboxes" class="checkbox-group"></div>
+        </div>
+        <div class="filter-group">
+          <label>最低置信度 <small>Min Conf.</small></label>
+          <input type="range" id="kg-conf-slider" min="0" max="1" step="0.05" value="0">
+          <span id="kg-conf-value">0.00</span>
+        </div>
+        <div class="filter-group">
+          <label>布局 <small>Layout</small></label>
+          <select id="kg-layout-select">
+            <option value="force">力导向 Force</option>
+            <option value="radial">径向 Radial</option>
+          </select>
+        </div>
+        <div id="kg-legend" class="kg-legend"></div>
+        <div id="kg-hover-info" class="kg-hover-info"></div>
+      </aside>
+      <div id="kg-canvas" class="kg-canvas">
+        <svg id="kg-svg"></svg>
+      </div>
+      <aside id="kg-detail" class="kg-detail">
+        <div class="placeholder-text">点击节点或边查看详情<br><small>Click a node or edge for details</small></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ── V4: TVEA Gallery ── -->
+  <section id="view-tvea-gallery" class="view">
+    <div class="view-header">
+      <h2>视觉证据画廊 · TVEA <small>Visual Evidence Gallery</small></h2>
+      <p class="view-desc">文本实体到视觉标注的对齐结果。<br><small>Text-to-Visual Evidence Alignment results.</small></p>
+    </div>
+    <div class="gallery-layout">
+      <aside class="gallery-sidebar">
+        <div class="filter-group">
+          <label>浏览模式 <small>Browse Mode</small></label>
+          <div id="gallery-mode-btns" class="mode-toggle">
+            <button class="mode-btn active" data-mode="aligned">🔗 实体对齐 Aligned</button>
+            <button class="mode-btn" data-mode="documents">📄 按文档 By Document</button>
+          </div>
+        </div>
+        <div id="gallery-aligned-filters">
+          <div class="filter-group">
+            <label>实体筛选 <small>Entity</small></label>
+            <select id="gallery-entity-select"><option value="">全部 All</option></select>
+          </div>
+        </div>
+        <div id="gallery-doc-filters" style="display:none">
+          <div class="filter-group">
+            <label>来源文件夹 <small>Source Folder</small></label>
+            <select id="gallery-folder-select">
+              <option value="">全部 All</option>
+              <option value="抽纱文献">抽纱文献</option>
+              <option value="广东省档案馆资料">广东省档案馆资料</option>
+              <option value="汕头抽纱档案资料">汕头抽纱档案资料</option>
+              <option value="潮州档案馆抽纱公司史料">潮州档案馆抽纱公司史料</option>
+              <option value="潮州资料整理">潮州资料整理</option>
+            </select>
+          </div>
+          <div id="gallery-doc-list" class="entity-list" style="max-height:300px;overflow-y:auto"></div>
+        </div>
+        <div class="filter-group">
+          <label>最低置信度 <small>Min Conf.</small></label>
+          <input type="range" id="gallery-conf-slider" min="0" max="1" step="0.05" value="0">
+          <span id="gallery-conf-value">0.00</span>
+        </div>
+        <div id="gallery-stats" class="gallery-stats"></div>
+      </aside>
+      <div id="gallery-grid" class="gallery-grid"></div>
+      <aside id="gallery-detail" class="gallery-detail">
+        <div class="placeholder-text">点击图片查看详细信息<br><small>Click an image for details</small></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ── V5: Comparison ── -->
+  <section id="view-comparison" class="view">
+    <div class="view-header">
+      <h2>对比分析工作空间 <small>Comparison Workspace</small></h2>
+      <p class="view-desc">并排比较两个实体的关系网络与证据来源。<br><small>Compare two entities side-by-side.</small></p>
+    </div>
+    <div class="cmp-layout">
+      <div class="cmp-selectors">
+        <div class="cmp-select-box">
+          <label>实体 A <small>Entity A</small></label>
+          <select id="cmp-entity-a"><option value="">选择… Select…</option></select>
+        </div>
+        <div class="cmp-vs">VS</div>
+        <div class="cmp-select-box">
+          <label>实体 B <small>Entity B</small></label>
+          <select id="cmp-entity-b"><option value="">选择… Select…</option></select>
+        </div>
+        <button id="cmp-go" class="btn-accent">开始对比 Compare</button>
+      </div>
+      <div id="cmp-result" class="cmp-result">
+        <div class="placeholder-text">选择两个实体并点击"开始对比"<br><small>Select two entities and click Compare</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── V6: Audit Console ── -->
+  <section id="view-audit-console" class="view">
+    <div class="view-header">
+      <h2>审计控制台 <small>Audit Console</small></h2>
+      <p class="view-desc">审查低置信度条目并提交人工审核意见。<br><small>Review low-confidence items and submit audit decisions.</small></p>
+    </div>
+    <div class="audit-layout">
+      <aside class="audit-sidebar">
+        <div class="audit-toolbar">
+          <button id="audit-refresh" class="btn-sm">🔄 刷新 Refresh</button>
+        </div>
+        <div id="audit-queue-list" class="audit-queue-list"></div>
+      </aside>
+      <div class="audit-main">
+        <div class="audit-actions">
+          <button id="audit-action-confirm" class="btn-confirm">✅ 确认 Confirm</button>
+          <button id="audit-action-reject" class="btn-reject">❌ 拒绝 Reject</button>
+          <button id="audit-action-dispute" class="btn-dispute">⚠️ 争议 Dispute</button>
+        </div>
+        <div id="audit-detail-panel" class="audit-detail-panel">
+          <div class="placeholder-text">← 选择一条记录进行审核<br><small>Select an item to review</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══ Toast ══ -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ══ Scripts ══ -->
+<script type="module" src="js/store.js"></script>
+<script type="module" src="js/utils.js"></script>
+<script type="module" src="js/views/evidence-browser.js"></script>
+<script type="module" src="js/views/timeline.js"></script>
+<script type="module" src="js/views/knowledge-graph.js"></script>
+<script type="module" src="js/views/tvea-gallery.js"></script>
+<script type="module" src="js/views/comparison.js"></script>
+<script type="module" src="js/views/audit-console.js"></script>
+<script type="module" src="js/innovations/efqp.js"></script>
+<script type="module" src="js/innovations/cpg.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

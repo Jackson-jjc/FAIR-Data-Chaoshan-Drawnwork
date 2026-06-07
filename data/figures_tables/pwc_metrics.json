@@ -1,0 +1,30 @@
+{
+  "pwc": {
+    "total_mentions": 27013,
+    "total_clusters": 835,
+    "compression_ratio": 32.35,
+    "pairwise_same_pairs": 22225055
+  },
+  "exact_match": {
+    "total_mentions": 27013,
+    "total_clusters": 844,
+    "compression_ratio": 32.01,
+    "pairwise_same_pairs": 22118463
+  },
+  "edit_distance": {
+    "total_mentions": 27013,
+    "total_clusters": 634,
+    "compression_ratio": 42.61,
+    "pairwise_same_pairs": 93672976
+  },
+  "entity_type_distribution": {
+    "WorkType": 10,
+    "Market": 10,
+    "TimePeriod": 200,
+    "Place": 10,
+    "Person": 589,
+    "Technique": 9,
+    "Motif": 4,
+    "Policy": 3
+  }
+}

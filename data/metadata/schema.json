@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Chaoshan Drawnwork Visual Heritage Dataset – Core ER Schema",
+  "version": "v4.0.0",
+  "description": "Evidence-linked FAIR dataset schema. Every relation is backed by evidence units with provenance.",
+  "definitions": {
+    "Document": {
+      "type": "object",
+      "required": ["doc_id", "source_path", "source_group", "release_tier"],
+      "properties": {
+        "doc_id": {"type": "string"},
+        "title_zh": {"type": "string"},
+        "year": {"type": ["integer", "null"]},
+        "period": {"type": "string", "enum": ["P1", "P2", "P3", "unknown"]},
+        "source_type": {"type": "string"},
+        "source_owner": {"type": "string"},
+        "source_path": {"type": "string"},
+        "source_group": {"type": "string", "enum": ["chaozhou_archive", "guangdong_archive", "open_sources"]},
+        "release_tier": {"type": "string", "enum": ["open", "derived_only"]},
+        "license_status": {"type": "string"},
+        "source_reliability_prior": {"type": "number", "minimum": 0, "maximum": 1},
+        "source_owner_inferred": {"type": "boolean"},
+        "source_owner_rule_id": {"type": ["string", "null"]},
+        "source_owner_rule_evidence": {"type": ["string", "null"]},
+        "source_type_inferred": {"type": "boolean"},
+        "source_type_rule_id": {"type": ["string", "null"]},
+        "source_type_rule_evidence": {"type": ["string", "null"]},
+        "period_inferred": {"type": "boolean"},
+        "period_rule_id": {"type": ["string", "null"]},
+        "period_rule_evidence": {"type": ["string", "null"]},
+        "num_pages": {"type": "integer"}
+      }
+    },
+    "Page": {
+      "type": "object",
+      "required": ["page_id", "doc_id", "page_no"],
+      "properties": {
+        "page_id": {"type": "string"},
+        "doc_id": {"type": "string"},
+        "page_no": {"type": "integer"},
+        "scan_uri_restricted": {"type": ["string", "null"]},
+        "ocr_quality": {"type": "number", "minimum": 0, "maximum": 1},
+        "ocr_text_length": {"type": "integer"},
+        "ocr_confidence_mean": {"type": "number"}
+      }
+    },
+    "Image": {
+      "type": "object",
+      "required": ["image_id"],
+      "properties": {
+        "image_id": {"type": "string"},
+        "source_owner": {"type": "string"},
+        "license_status": {"type": "string"},
+        "uri_restricted": {"type": ["string", "null"]},
+        "width": {"type": "integer"},
+        "height": {"type": "integer"},
+        "page_id": {"type": ["string", "null"]}
+      }
+    },
+    "TextSnippet": {
+      "type": "object",
+      "required": ["snippet_id", "page_id", "char_start", "char_end"],
+      "properties": {
+        "snippet_id": {"type": "string"},
+        "page_id": {"type": "string"},
+        "char_start": {"type": "integer"},
+        "char_end": {"type": "integer"},
+        "text_zh": {"type": ["string", "null"]},
+        "text_normalized": {"type": ["string", "null"]},
+        "snippet_quality": {"type": "number", "minimum": 0, "maximum": 1},
+        "segmentation_method": {"type": "string", "enum": ["EUSO", "B0_paragraph", "B1_fixed_window"]}
+      }
+    },
+    "VisualSnippet": {
+      "type": "object",
+      "required": ["vsnippet_id", "image_id", "x", "y", "w", "h"],
+      "properties": {
+        "vsnippet_id": {"type": "string"},
+        "image_id": {"type": "string"},
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "w": {"type": "number"},
+        "h": {"type": "number"},
+        "thumbnail_uri": {"type": ["string", "null"]},
+        "vsnippet_quality": {"type": "number"},
+        "embedding": {"type": "array", "items": {"type": "number"}}
+      }
+    },
+    "Entity": {
+      "type": "object",
+      "required": ["entity_id", "type", "canonical_name"],
+      "properties": {
+        "entity_id": {"type": "string"},
+        "type": {"type": "string"},
+        "canonical_name": {"type": "string"},
+        "entity_confidence": {"type": "number"},
+        "aliases": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "EntityMention": {
+      "type": "object",
+      "required": ["mention_id", "entity_id", "snippet_id", "mention_text"],
+      "properties": {
+        "mention_id": {"type": "string"},
+        "entity_id": {"type": "string"},
+        "snippet_id": {"type": "string"},
+        "mention_text": {"type": "string"},
+        "char_start": {"type": "integer"},
+        "char_end": {"type": "integer"}
+      }
+    },
+    "VisualTag": {
+      "type": "object",
+      "required": ["vtag_id", "entity_id", "vsnippet_id"],
+      "properties": {
+        "vtag_id": {"type": "string"},
+        "entity_id": {"type": "string"},
+        "vsnippet_id": {"type": "string"},
+        "confidence": {"type": "number"}
+      }
+    },
+    "RelationInstance": {
+      "type": "object",
+      "required": ["rel_id", "predicate", "subject_entity_id", "object_entity_id"],
+      "properties": {
+        "rel_id": {"type": "string"},
+        "predicate": {"type": "string"},
+        "subject_entity_id": {"type": "string"},
+        "object_entity_id": {"type": "string"},
+        "link_confidence": {"type": "number"},
+        "time_scope": {"type": ["string", "null"]},
+        "confidence_components": {
+          "type": "object",
+          "properties": {
+            "p_RE": {"type": "number"},
+            "audit_agree": {"type": "number"},
+            "r_doc": {"type": "number"},
+            "q_ocr": {"type": "number"},
+            "ambiguity": {"type": "number"}
+          }
+        }
+      }
+    },
+    "EvidenceLink": {
+      "type": "object",
+      "required": ["evlink_id", "rel_id"],
+      "properties": {
+        "evlink_id": {"type": "string"},
+        "rel_id": {"type": "string"},
+        "snippet_id": {"type": ["string", "null"]},
+        "vsnippet_id": {"type": ["string", "null"]},
+        "ev_strength": {"type": "number"}
+      }
+    },
+    "Annotation": {
+      "type": "object",
+      "required": ["annotation_id", "annotator", "timestamp"],
+      "properties": {
+        "annotation_id": {"type": "string"},
+        "snippet_id": {"type": ["string", "null"]},
+        "vsnippet_id": {"type": ["string", "null"]},
+        "annotator": {"type": "string"},
+        "timestamp": {"type": "string"},
+        "label": {"type": "string"},
+        "correction": {"type": ["string", "null"]},
+        "notes": {"type": ["string", "null"]}
+      }
+    }
+  },
+  "invariants": {
+    "I1": "Every RELATION_INSTANCE has >= 1 EVIDENCE_LINK",
+    "I2": "Every ENTITY has >= 1 ENTITY_MENTION or VISUAL_TAG",
+    "I3": "Every evidence unit has resolvable provenance pointer (doc/page/offset OR image/bbox)",
+    "I4": "Confidence scores are computed from explicit components (q_OCR, source_prior, ambiguity, audit_agreement)",
+    "I5": "release_tier controls export; no raw archive content in open bundle"
+  }
+}

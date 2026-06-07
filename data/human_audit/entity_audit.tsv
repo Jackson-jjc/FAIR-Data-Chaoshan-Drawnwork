@@ -1,0 +1,51 @@
+entity_id	canonical_name	type	aliases	mention_count	confidence	human_correct	human_notes
+ENT_000230	汕头	Place		6113	0.6848	Y	
+ENT_000228	潮州	Place		1589	0.6893	Y	
+ENT_000020	香港	Market		1106	0.6762	N	It can be a market and also a place
+ENT_000016	南洋	Market		734	0.6465	N	Multiple meanings, including a general reference to a region, or a market-related commercial designation.
+ENT_000227	澄海	Place		614	0.7545	Y	
+ENT_000061	1985 年	TimePeriod	1958 年	511	0.8287	Y	
+ENT_000012	美国	Market		406	0.6632	N	It can be a market and also a place
+ENT_000225	揭阳	Place		332	0.685	Y	
+ENT_000015	澳门	Market		331	0.7307	N	It can be a market and also a place
+ENT_000107	1949 年	TimePeriod		320	0.6723	Y	
+ENT_000051	1987 年	TimePeriod	1978 年	285	0.8296	Y	
+ENT_000821	刺绣	Technique		270	0.7707	Y	
+ENT_000186	1931 年	TimePeriod		264	0.6266	Y	
+ENT_000067	1929 年	TimePeriod		257	0.6358	Y	
+ENT_000158	1959 年	TimePeriod		249	0.6981	Y	
+ENT_000223	潮阳	Place		245	0.7228	Y	
+ENT_000066	1928 年	TimePeriod		240	0.6324	Y	
+ENT_000219	1930 年	TimePeriod		228	0.6303	Y	
+ENT_000156	1956 年	TimePeriod	1965 年	226	0.8162	Y	
+ENT_000220	1937 年	TimePeriod		206	0.6289	Y	
+ENT_000210	1933 年	TimePeriod		204	0.6298	Y	
+ENT_000040	1932 年	TimePeriod		203	0.6312	Y	
+ENT_000083	1961 年	TimePeriod	1969 年; 1966 年	191	0.8201	Y	
+ENT_000179	1927 年	TimePeriod		182	0.632	Y	
+ENT_000116	1979 年	TimePeriod		177	0.8461	Y	
+ENT_000053	1935 年	TimePeriod		175	0.6312	Y	
+ENT_000096	1921 年	TimePeriod		166	0.6378	Y	
+ENT_000007	台布	WorkType		158	0.8065	N	A type of product:Tablecloth
+ENT_000018	港澳	Market		158	0.8189	N	It can be a market and also a place
+ENT_000218	1950 年	TimePeriod		157	0.7447	Y	
+ENT_000154	1947 年	TimePeriod		156	0.6376	Y	
+ENT_000200	1919 年	TimePeriod		149	0.6351	Y	
+ENT_000125	1934 年	TimePeriod		146	0.6372	Y	
+ENT_000119	1946 年	TimePeriod		145	0.6437	Y	
+ENT_000024	1925 年	TimePeriod		143	0.6338	Y	
+ENT_000013	西方	Market		139	0.6692	N	It can be a market and also a place
+ENT_000052	1905 年	TimePeriod		139	0.6288	Y	
+ENT_000095	1945 年	TimePeriod		139	0.6335	Y	
+ENT_000071	1980 年	TimePeriod	1809 年	137	0.8417	Y	
+ENT_000104	1953 年	TimePeriod		135	0.8009	Y	
+ENT_000087	1926 年	TimePeriod		132	0.6284	Y	
+ENT_000153	1911 年	TimePeriod		132	0.6366	Y	
+ENT_000212	1986 年	TimePeriod		132	0.827	Y	
+ENT_000106	1920 年	TimePeriod		130	0.639	Y	
+ENT_000121	1948 年	TimePeriod		129	0.6346	Y	
+ENT_000144	1957 年	TimePeriod		127	0.7678	Y	
+ENT_000055	1983 年	TimePeriod		125	0.843	Y	
+ENT_000010	服装	WorkType		122	0.8458	N	It can be a worktype and also a tpye of product
+ENT_000148	1938 年	TimePeriod		119	0.6325	Y	
+ENT_000159	1951 年	TimePeriod		113	0.7417	Y	

@@ -1,0 +1,21 @@
+{
+  "euso": {
+    "total_snippets": 70863,
+    "in_range_pct": 3.45,
+    "avg_coverage": 0.5951
+  },
+  "b0": {
+    "total_snippets": 49,
+    "in_range_pct": 8.16,
+    "avg_coverage": 0.6656,
+    "total_snippets_estimated": 17498,
+    "note": "Computed on 50-page sample"
+  },
+  "b1": {
+    "total_snippets": 154,
+    "in_range_pct": 7.79,
+    "avg_coverage": 0.6731,
+    "total_snippets_estimated": 54996,
+    "note": "Computed on 50-page sample"
+  }
+}

@@ -1,0 +1,179 @@
+# ====================================================================
+# Metadata Inference Rules  (rules.yaml)
+# Chaoshan Drawnwork Visual Heritage Dataset – Step 1 v4
+# ====================================================================
+# Priority: manual_value > rule_inference > unknown
+# Higher‑priority numeric value wins when multiple rules match.
+# Every inferred field is logged with *_inferred, *_rule_id, *_rule_evidence.
+# ====================================================================
+
+rules:
+  # ── Source owner / group / release tier ──────────────────────────
+  - rule_id: R01
+    trigger:
+      field: source_path
+      contains_any:
+        - "广东省档案馆"
+        - "省档案馆"
+    outputs:
+      source_owner: guangdong_provincial_archives
+      source_group: guangdong_archive
+      release_tier: derived_only
+    priority: 100
+    description: "广东省档案馆 → derived_only"
+
+  - rule_id: R02
+    trigger:
+      field: source_path
+      contains_any:
+        - "潮州档案馆"
+    outputs:
+      source_owner: chaozhou_archives
+      source_group: chaozhou_archive
+      release_tier: derived_only
+    priority: 100
+    description: "潮州档案馆 → derived_only"
+
+  - rule_id: R10
+    trigger:
+      field: source_path
+      contains_any:
+        - "汕头"
+    outputs:
+      source_owner: shantou_sources
+      source_group: open_sources
+      release_tier: open
+    priority: 60
+    description: "汕头 sources → open"
+
+  - rule_id: R11
+    trigger:
+      field: source_path
+      contains_any:
+        - "抽纱文献"
+    outputs:
+      source_owner: literature
+      source_group: open_sources
+      release_tier: open
+    priority: 60
+    description: "Literature folder → open"
+
+  - rule_id: R12
+    trigger:
+      field: source_path
+      contains_any:
+        - "潮州资料整理"
+    outputs:
+      source_owner: chaozhou_compiled
+      source_group: open_sources
+      release_tier: open
+    priority: 55
+    description: "Compiled Chaozhou materials → open"
+
+  # ── Source type inference ────────────────────────────────────────
+  - rule_id: R20
+    trigger:
+      field: source_path
+      contains_any:
+        - "志"
+        - "方志"
+        - "志书"
+        - "县志"
+        - "市志"
+    outputs:
+      source_type: gazetteer
+    priority: 50
+    description: "Gazetteers (志/方志/县志/市志)"
+
+  - rule_id: R21
+    trigger:
+      field: source_path
+      contains_any:
+        - "报刊"
+        - "报纸"
+        - "日报"
+    outputs:
+      source_type: newspaper
+    priority: 50
+    description: "Newspapers / periodicals"
+
+  - rule_id: R22
+    trigger:
+      field: source_path
+      contains_any:
+        - "文史资料"
+    outputs:
+      source_type: wenshi_ziliao
+    priority: 50
+    description: "文史资料 series"
+
+  - rule_id: R23
+    trigger:
+      field: source_path
+      contains_any:
+        - "侨批"
+    outputs:
+      source_type: overseas_remittance
+    priority: 50
+    description: "Overseas Chinese remittance records"
+
+  - rule_id: R24
+    trigger:
+      field: source_path
+      contains_any:
+        - "海关"
+        - "关志"
+        - "关史"
+    outputs:
+      source_type: customs_records
+    priority: 50
+    description: "Customs / maritime records"
+
+  - rule_id: R25
+    trigger:
+      field: source_path
+      contains_any:
+        - "档案"
+    outputs:
+      source_type: archival_document
+    priority: 40
+    description: "General archival documents"
+
+  - rule_id: R30
+    trigger:
+      field: source_path
+      contains_any:
+        - "整理"
+        - "汇编"
+        - "资料整理"
+    outputs:
+      source_type: compiled_secondary
+    priority: 40
+    description: "Compiled / secondary material"
+
+  - rule_id: R31
+    trigger:
+      field: source_path
+      contains_any:
+        - "美术"
+        - "潮绣"
+        - "抽纱志"
+        - "抽纱发展"
+    outputs:
+      source_type: craft_monograph
+    priority: 45
+    description: "Craft-specific monographs"
+
+  # ── Fallback ────────────────────────────────────────────────────
+  - rule_id: R99
+    trigger:
+      field: source_path
+      contains_any:
+        - ""           # always matches
+    outputs:
+      source_owner: unknown
+      source_type: unknown
+      source_group: open_sources
+      release_tier: open
+    priority: 0
+    description: "Default fallback → open, unknown type"
