@@ -16,11 +16,40 @@ Official code, reproducibility package, and FAIR data release for:
 > Selected for the **Visual Heritage Track at [GCH 2026](https://gch2026.virvig.eu/program/)**  
 > [DOI: 10.1145/3858626](https://doi.org/10.1145/3858626) · [Data Availability](DATA_AVAILABILITY.md) · [Restricted Data Notice](RESTRICTED_DATA_NOTICE.md)
 
-## System & Pipeline Overview
+## Visual Analytics System
 
-![Provenance-First FAIR Pipeline for Chaoshan Drawnwork Heritage](assets/pipeline-overview.svg)
+The companion Flask prototype (`step2_visual_analytics/`) supports provenance-aware exploration across text evidence, historical timelines, entity-relation graphs, and visual-text alignments.
 
-This repository provides the end-to-end reproducibility package: public source-document subset, ingestion/OCR/extraction pipeline, visual-text alignment, quality-gate checks, released open/derived data tables, expert audit logs, and a Flask-based visual analytics prototype. The manuscript source files are intentionally not included.
+<table>
+  <tr>
+    <td width="50%">
+      <img src="assets/ui-evidence-browser.png" alt="Multi-modal Evidence Browser" />
+      <p align="center"><b>Multi-modal Evidence Browser</b><br/>Traceable relations linked to source snippets &amp; visual evidence</p>
+    </td>
+    <td width="50%">
+      <img src="assets/ui-timeline.png" alt="Timeline and Period View" />
+      <p align="center"><b>Timeline &amp; Period View</b><br/>Documentary year-mention density across historical eras (1800–2025)</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="assets/ui-knowledge-graph.png" alt="Evidence-Linked Knowledge Graph" />
+      <p align="center"><b>Evidence-Linked Knowledge Graph</b><br/>Interactive filtering by predicate, entity type, and confidence</p>
+    </td>
+    <td width="50%">
+      <img src="assets/ui-tvea-gallery.png" alt="TVEA Visual Evidence Gallery" />
+      <p align="center"><b>TVEA Visual Evidence Gallery</b><br/>Text-to-visual alignment results linked back to archival PDF pages</p>
+    </td>
+  </tr>
+</table>
+
+## Framework Architecture & Provenance Schema
+
+![Provenance-First FAIR Pipeline Architecture](assets/paper-pipeline.jpg)
+
+![Provenance-First Data Schema](assets/paper-schema.jpg)
+
+This repository provides the end-to-end reproducibility package: public source-document subset, ingestion/OCR/extraction pipeline (`S0–S9`), visual-text alignment, quality-gate checks, released open/derived data tables, expert audit logs, and the visual analytics prototype. The manuscript source files are intentionally not included.
 
 ## Dataset Scale & Verification Summary
 
@@ -43,7 +72,7 @@ All figures below are drawn directly from [`data/metadata/quality_report.md`](da
 
 ```text
 .
-├── assets/                          # Architecture & audit summary diagrams
+├── assets/                          # System screenshots, paper diagrams & audit summary
 ├── pipeline/                        # Ingestion, OCR, EUSO, PWC, UAEL, TVEA-A, gates & export
 ├── step2_visual_analytics/          # Flask visual analytics prototype & front-end assets
 ├── public_source_documents/         # Public Shantou/Chaoshan PDFs (bilingual filenames)
