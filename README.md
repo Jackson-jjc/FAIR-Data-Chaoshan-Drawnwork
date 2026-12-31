@@ -43,14 +43,6 @@ The companion Flask prototype (`step2_visual_analytics/`) supports provenance-aw
   </tr>
 </table>
 
-## Framework Architecture & Provenance Schema
-
-![Provenance-First FAIR Pipeline Architecture](assets/paper-pipeline.jpg)
-
-![Provenance-First Data Schema](assets/paper-schema.jpg)
-
-This repository provides the end-to-end reproducibility package: public source-document subset, ingestion/OCR/extraction pipeline (`S0–S9`), visual-text alignment, quality-gate checks, released open/derived data tables, expert audit logs, and the visual analytics prototype. The manuscript source files are intentionally not included.
-
 ## Dataset Scale & Verification Summary
 
 ![Dataset Scale and Human-in-the-Loop Audit Summary](assets/dataset-summary.svg)
