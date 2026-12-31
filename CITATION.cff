@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset release, please cite the article below."
+title: "A Provenance-First Framework for Evidence-Linked FAIR Data and Visual Analytics of Chaoshan Drawnwork Heritage"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Jiajun
+    affiliation: University of Southampton
+  - family-names: Zhang
+    given-names: Ya
+  - family-names: Li
+    given-names: Hongxin
+year: 2026
+doi: 10.1145/3858626
+url: "https://github.com/Jackson-jjc/FAIR-Data-Chaoshan-Drawnwork"
+license: MIT
+preferred-citation:
+  type: article
+  title: "A Provenance-First Framework for Evidence-Linked FAIR Data and Visual Analytics of Chaoshan Drawnwork Heritage"
+  authors:
+    - family-names: Chen
+      given-names: Jiajun
+    - family-names: Zhang
+      given-names: Ya
+    - family-names: Li
+      given-names: Hongxin
+  journal: "Journal on Computing and Cultural Heritage"
+  year: 2026
+  doi: 10.1145/3858626
