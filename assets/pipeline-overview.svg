@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="1120" height="340" role="img" aria-label="Provenance-First FAIR Pipeline for Chaoshan Drawnwork Heritage">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f5f0"/>
+      <stop offset="100%" stop-color="#eef3f1"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f6d6a"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1e2f2e" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="340" rx="16" fill="url(#bg)"/>
+  <text x="40" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#1d3231">Provenance-First FAIR Pipeline &amp; Visual Analytics Architecture</text>
+  <text x="40" y="64" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" fill="#526a68">Chaoshan Drawnwork Heritage · Evidence-linked release v4 (ACM JOCCH 2026 · GCH 2026 Visual Heritage Track)</text>
+
+  <!-- Stage 1 -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="96" width="176" height="162" rx="12" fill="#ffffff" stroke="#c8d8d4" stroke-width="1.5"/>
+    <rect x="40" y="96" width="176" height="30" rx="12" fill="#2c5350"/>
+    <rect x="40" y="114" width="176" height="12" fill="#2c5350"/>
+    <text x="128" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">1 · SOURCE CORPUS</text>
+    <text x="128" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#1d3231">180</text>
+    <text x="128" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#526a68">archival &amp; public PDFs</text>
+    <line x1="60" y1="184" x2="196" y2="184" stroke="#e4ecea"/>
+    <text x="128" y="204" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#2c5350">17,856 pages</text>
+    <text x="128" y="222" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#2c5350">19,197 images</text>
+    <text x="128" y="244" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#6b807e">74 open · 106 derived_only</text>
+  </g>
+
+  <line x1="216" y1="177" x2="248" y2="177" stroke="#4f6d6a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2 -->
+  <g filter="url(#shadow)">
+    <rect x="252" y="96" width="184" height="162" rx="12" fill="#ffffff" stroke="#c8d8d4" stroke-width="1.5"/>
+    <rect x="252" y="96" width="184" height="30" rx="12" fill="#3b6e68"/>
+    <rect x="252" y="114" width="184" height="12" fill="#3b6e68"/>
+    <text x="344" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">2 · EUSO SEGMENTATION</text>
+    <text x="344" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#1d3231">70,863</text>
+    <text x="344" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#526a68">text evidence units</text>
+    <line x1="272" y1="184" x2="416" y2="184" stroke="#e4ecea"/>
+    <text x="344" y="204" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#3b6e68">19,197 visual snippets</text>
+    <text x="344" y="222" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#526a68">100% valid provenance</text>
+    <text x="344" y="244" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#6b807e">OCR audit: mean q = 0.499</text>
+  </g>
+
+  <line x1="436" y1="177" x2="468" y2="177" stroke="#4f6d6a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3 -->
+  <g filter="url(#shadow)">
+    <rect x="472" y="96" width="184" height="162" rx="12" fill="#ffffff" stroke="#c8d8d4" stroke-width="1.5"/>
+    <rect x="472" y="96" width="184" height="30" rx="12" fill="#4b7f78"/>
+    <rect x="472" y="114" width="184" height="12" fill="#4b7f78"/>
+    <text x="564" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">3 · PWC &amp; UAEL + TVEA</text>
+    <text x="564" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#1d3231">1,341</text>
+    <text x="564" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#526a68">canonical entities</text>
+    <line x1="492" y1="184" x2="636" y2="184" stroke="#e4ecea"/>
+    <text x="564" y="204" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#2c5350">1,753 relations · 4,420 links</text>
+    <text x="564" y="222" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#526a68">230 CN-CLIP visual alignments</text>
+    <text x="564" y="244" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#6b807e">27,013 mentions · 32.35× comp.</text>
+  </g>
+
+  <line x1="656" y1="177" x2="688" y2="177" stroke="#4f6d6a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4 -->
+  <g filter="url(#shadow)">
+    <rect x="692" y="96" width="176" height="162" rx="12" fill="#ffffff" stroke="#c8d8d4" stroke-width="1.5"/>
+    <rect x="692" y="96" width="176" height="30" rx="12" fill="#7a6848"/>
+    <rect x="692" y="114" width="176" height="12" fill="#7a6848"/>
+    <text x="780" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">4 · QUALITY GATES</text>
+    <text x="780" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#2b6e4b">A–D ✓</text>
+    <text x="780" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#526a68">0 leakage violations</text>
+    <line x1="712" y1="184" x2="848" y2="184" stroke="#e4ecea"/>
+    <text x="780" y="204" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#5e5038">Entity audit: 87.0%</text>
+    <text x="780" y="222" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#5e5038">Relation audit: 79.8%</text>
+    <text x="780" y="244" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#6b807e">TVEA audit: 60.0% (N=200)</text>
+  </g>
+
+  <line x1="868" y1="177" x2="900" y2="177" stroke="#4f6d6a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 5 -->
+  <g filter="url(#shadow)">
+    <rect x="904" y="96" width="176" height="162" rx="12" fill="#ffffff" stroke="#c8d8d4" stroke-width="1.5"/>
+    <rect x="904" y="96" width="176" height="30" rx="12" fill="#24434c"/>
+    <rect x="904" y="114" width="176" height="12" fill="#24434c"/>
+    <text x="992" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">5 · FAIR &amp; ANALYTICS</text>
+    <text x="992" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#1d3231">Open + Derived</text>
+    <text x="992" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#526a68">structured release tables</text>
+    <line x1="924" y1="184" x2="1060" y2="184" stroke="#e4ecea"/>
+    <text x="992" y="204" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#24434c">Flask Visual Analytics</text>
+    <text x="992" y="222" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#526a68">time / type / uncertainty</text>
+    <text x="992" y="244" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#6b807e">step2_visual_analytics/</text>
+  </g>
+
+  <!-- Footer bar -->
+  <rect x="40" y="278" width="1040" height="38" rx="8" fill="#e6efec"/>
+  <text x="560" y="302" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#2a4442">
+    All released statistics verified against <tspan font-family="monospace" font-weight="600">data/metadata/quality_report.md</tspan> · Restricted factory/archive raw scans withheld per permissions
+  </text>
+</svg>
